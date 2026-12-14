@@ -1,0 +1,25 @@
+# Template for a shared Temporal environment. Everything below can be overridden by environment variables,
+# e.g. TEMPORAL_TARGET, TEMPORAL_NAMESPACE, ODM_INTAKE_TASKQUEUE.
+api:
+  response-mode: ${API_RESPONSE_MODE:ASYNC}
+
+temporal:
+  target: ${TEMPORAL_TARGET:temporal.example.internal:7233}
+  namespace: ${TEMPORAL_NAMESPACE:om}
+  task-queue: ${TEMPORAL_STUB_TASK_QUEUE:om-orchestrator-stub-task-queue}
+  tls:
+    enabled: ${TEMPORAL_TLS_ENABLED:true}
+    # For mutual TLS set these (or the env vars TEMPORAL_TLS_CLIENTCERTPATH / _CLIENTKEYPATH / _SERVERCAPATH):
+    # client-cert-path: /etc/temporal/tls/client.pem
+    # client-key-path: /etc/temporal/tls/client.key   (PKCS8)
+    # server-ca-path: /etc/temporal/tls/ca.pem
+
+odm:
+  intake:
+    namespace: ${ODM_INTAKE_NAMESPACE:om}
+    task-queue: ${ODM_INTAKE_TASK_QUEUE:odm-intake-task-queue}
+    workflow-type: ${ODM_INTAKE_WORKFLOW_TYPE:DeviationIntakeWorkflow}
+    # Ask the real Orchestrator team for the production child options and set them here:
+    # child-options:
+    #   workflow-execution-timeout: 1h
+    #   parent-close-policy: ABANDON

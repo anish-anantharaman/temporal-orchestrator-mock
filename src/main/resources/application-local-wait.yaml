@@ -1,0 +1,8 @@
+# Same as `local`, but the endpoint waits for W1's ACK before answering.
+api:
+  response-mode: WAIT_FOR_ACK
+  ack-wait-timeout: 10s
+
+temporal:
+  target: localhost:7233
+  namespace: om

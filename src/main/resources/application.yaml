@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: om-orchestrator-stub
+
+# Only the keys that the controller mapping needs as a placeholder live here.
+# Every other default is defined in the @ConfigurationProperties classes and documented in README.md.
+api:
+  path: /deviations

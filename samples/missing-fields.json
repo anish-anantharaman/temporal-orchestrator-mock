@@ -1,0 +1,4 @@
+{
+  "eventType": "deviationDetected",
+  "description": "No orderId, category or level: the stub falls back to generated ids and ODM decides what to do"
+}

@@ -1,0 +1,7 @@
+{
+  "eventType": "deviationDetected",
+  "orderId": "ORD-DUPLICATE-1",
+  "category": "DELAY",
+  "level": "MEDIUM",
+  "description": "Post this file twice to exercise the configured WorkflowIdReusePolicy"
+}

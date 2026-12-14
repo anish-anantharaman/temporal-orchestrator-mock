@@ -1,0 +1,11 @@
+{
+  "orderId": "ORD-ÜNÏCÖDE-1",
+  "category": "QUALITÄT",
+  "level": "高",
+  "note": "Zażółć gęślą jaźń 🚀 — \"quotes\", back\\slash, tab\t, newline\n",
+  "deep": { "a": { "b": { "c": [1, 2.50, { "d": null, "e": [] }, [[]]] } } },
+  "emptyObject": {},
+  "emptyArray": [],
+  "nothing": null,
+  "flags": [true, false]
+}

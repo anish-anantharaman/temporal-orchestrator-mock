@@ -1,0 +1,15 @@
+{
+  "eventType": "deviationDetected",
+  "source": "OE",
+  "detectedAt": "2026-12-07T09:15:30Z",
+  "orderId": "ORD-100234",
+  "category": "DELAY",
+  "level": "HIGH",
+  "description": "Provisioning step 'activate-service' exceeded its SLA by 4h",
+  "affectedItems": [
+    { "orderItemId": "ITEM-1", "product": "FIBER-1G", "plannedDate": "2026-12-06", "expectedDate": "2026-12-09" },
+    { "orderItemId": "ITEM-2", "product": "ROUTER-X", "plannedDate": "2026-12-06", "expectedDate": null }
+  ],
+  "customer": { "id": "CUST-77", "segment": "ENTERPRISE" },
+  "metrics": { "delayHours": 52.5, "retries": 3 }
+}

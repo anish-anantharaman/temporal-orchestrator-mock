@@ -1,0 +1,22 @@
+services:
+  temporal:
+    image: temporalio/temporal:latest
+    # In-memory dev server (state is lost on restart) with the `om` namespace the stub and the ODM worker both use.
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--namespace", "om"]
+    ports:
+      - "7233:7233"
+      - "8233:8233"   # Temporal UI: http://localhost:8233
+
+  orchestrator-stub:
+    build: .
+    depends_on:
+      - temporal
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      TEMPORAL_TARGET: temporal:7233
+      # Any config key can be overridden the Spring way, e.g.:
+      # API_RESPONSEMODE: WAIT_FOR_ACK
+      # ODM_INTAKE_TASKQUEUE: odm-intake-task-queue
+    restart: on-failure

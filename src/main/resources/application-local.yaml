@@ -1,0 +1,7 @@
+# Local Temporal dev server (see docker-compose.yml), ASYNC responses.
+api:
+  response-mode: ASYNC
+
+temporal:
+  target: localhost:7233
+  namespace: om
